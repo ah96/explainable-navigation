@@ -1,4 +1,4 @@
-"""Figures: an explanation, the overview of a run, the evaluation, the study answers."""
+"""Figures: an explanation, the overview of a run, the evaluation."""
 
 from __future__ import annotations
 
@@ -12,11 +12,6 @@ import numpy as np  # noqa: E402
 
 from nav_explain_core.hixron import Explanation, ReplayResult, ReplaySpec  # noqa: E402
 from nav_explain_core.semantic.semantic_map import build_semantic_map  # noqa: E402
-
-from .studies import SCALE, Group, answer_shares  # noqa: E402
-
-#: colours of the answer scale, from disagreement to agreement
-_SCALE_COLOURS = ("#b2182b", "#ef8a62", "#cfcfcf", "#67a9cf", "#2166ac")
 
 
 def _extent(spec: ReplaySpec) -> tuple[float, float, float, float]:
@@ -96,24 +91,3 @@ def save_evaluation(out: Path, rows: list[dict[str, float]], runtimes: bool = Tr
                                 ("textual_time", "textual explanations", "blue", ".")],
                "average explanation runtime (milliseconds)")
     return files
-
-
-def save_answers(path: Path, groups: list[tuple[str, Group]], statements: tuple[str, ...]) -> None:
-    """Stacked bars of the answers per statement, one panel per group."""
-    fig, axes = plt.subplots(1, len(groups), figsize=(6.5 * len(groups), 4), sharey=True)
-    for ax, (title, group) in zip(np.atleast_1d(axes), groups):
-        left = np.zeros(len(statements))
-        for value, (label, colour) in enumerate(zip(SCALE, _SCALE_COLOURS)):
-            share = np.array([s[value] for s in answer_shares(group)])
-            ax.barh(range(len(statements)), share, left=left, color=colour, label=label)
-            left += share
-        ax.set_yticks(range(len(statements)), [f"Q{i + 1}" for i in range(len(statements))])
-        ax.invert_yaxis()
-        ax.set_xlim(0, 100)
-        ax.set_xlabel("participants (percent)")
-        ax.set_title(title)
-    handles, labels = np.atleast_1d(axes)[-1].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=len(SCALE), fontsize=8)
-    fig.tight_layout(rect=(0, 0.08, 1, 1))
-    fig.savefig(path, dpi=120)
-    plt.close(fig)

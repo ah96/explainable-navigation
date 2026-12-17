@@ -9,8 +9,8 @@ package_name = "nav_explain_hixron"
 def data_tree(dest: str, src: str) -> list[tuple[str, list[str]]]:
     """Install the files below ``src`` that the tools read to ``share/<package>/<dest>``.
 
-    These are the tables of the scenarios, the recorded results and the study
-    answers. The simulation worlds and the maps stay in the source tree: no tool
+    These are the tables of the scenarios and the recorded results. The
+    simulation worlds and the maps stay in the source tree: no tool
     reads them, and they are 20 MB.
     """
     out = []

@@ -146,7 +146,7 @@ All paths are below `nav_explain_core/nav_explain_core/` unless a package is nam
 9. `nav_explain_costmap/nav_explain_costmap/`: `scenarios.py` (three built-in costmaps), `explain.py` (one entry point for the four methods), `render.py` and `evaluation.py` (figures), `apps/` (command-line tools), `ros/node.py`.
 10. `nav_explain_semantic/nav_explain_semantic/`: `scenarios.py` with the data in `nav_explain_semantic/data/`, `render.py`, `apps/`, `ros/node.py`.
 11. `hixron/`: `personality.py`, `layer.py`, `text.py` and `deviation.py` (section 5), `route.py` (a global route on the semantic map), then `replay.py` (the loop, and the scripted run that drives it).
-12. `nav_explain_hixron/nav_explain_hixron/`: `scenarios.py` (library and office, with the values of the original nodes), `results.py` and `studies.py` (the recorded results of the publications), `render.py`, `apps/`, `ros/node.py`. The data is in `nav_explain_hixron/data/`.
+12. `nav_explain_hixron/nav_explain_hixron/`: `scenarios.py` (library and office, with the values of the original nodes), `results.py` (the recorded results of ICSR 2023), `render.py`, `apps/`, `ros/node.py`. The data is in `nav_explain_hixron/data/`.
 13. `nav_explain_perception/nav_explain_perception/`: `detector.py` and `ros/node.py`.
 14. `nav_explain_bringup/nav_explain_bringup/apps/demo.py`: the demo.
 
@@ -183,7 +183,7 @@ What the tools write, each into `<out>/<scenario>/`:
 | `nes_explain` | `explanation_<object>_<affordance>.png`, `explanation_grid.png`, `coefficients.csv`, `explanations.txt`, `timing.json` |
 | `neh_replay` | `explanations.csv` (one row per explanation), `overview.png` (the plans and the driven path), one `explanation_<cause>_tick<n>.png` per deviation or failure |
 | `neh_replay --sweep` | `sweep.csv`, `sweep_runtimes.csv`, `eval_N_exps.png`, `eval_N_artefacts.png`, `eval_runtimes.png` |
-| `neh_results` | `icsr2023_<machine>.csv` with its three figures, `icra2024_studies.csv`, `icra2024_study1_answers.png` |
+| `neh_results` | `icsr2023_<machine>.csv` with its three figures |
 | `neb_demo` | the files of `nec_explain` below `costmap/`, of `nes_explain` below `semantic/`, of `neh_replay` below `hixron_1.0/` and `hixron_0.0/`, and of `neh_results` below `results/` |
 
 In `evaluation.png`, quality is the variance minus the mean of the absolute coefficients, and `robustness` is the share of segment pairs that keep their order of importance when LIME sees only a part of the perturbations.
@@ -282,7 +282,6 @@ The repository holds what four publications were built on. `README.md` lists the
 - `nav_explain_hixron/data/icsr2023/results/`: the folders `laptop`, `laptop2` and `labpc`, each with the files `0.csv` to `10.csv` for the extroversion levels 0 to 1. A file has one row per pass of the explanation loop: the runtime of the visual and of the textual explanation in seconds, the running numbers of both, the objects shown, the words, and the running number of explained deviations.
 - `nav_explain_hixron/data/icra2024/scenario/` (ICRA 2024 and TAHRI 2024): the office, with three simulation worlds.
 - `nav_explain_hixron/data/icra2024/planning/`: the planning domain in PDDL, four problems (an introverted and an extroverted robot, each at a deviation and at a failure) and the four plans that were recorded for them, as graphs in the DOT format.
-- `nav_explain_hixron/data/icra2024/statistics/`: the answers of the user studies, one file per group and one row per participant. `study1/try2` has the groups `v` (visual), `vt` (visual and textual) and `t` (textual) with 42 participants each. `study2` has the groups `i` (introverted robot) and `e` (extroverted robot) with 10 participants each. `study1/try1` is an earlier collection of the first study with 31, 36 and 31 participants.
 
 The ontology of the library and of the office has five more columns than the one of `cabinet_room`: where the pose of the simulated model lies in the box of the object (`mass_centre`), the side a chair faces, whether it stands under a table, and where its label is drawn.
 
@@ -294,20 +293,10 @@ The ontology of the library and of the office has five more columns than the one
 | | mean runtime of a textual explanation | 0.34 ms | 0.33 ms |
 | | both together | 349.24 ms | 349.24 ms |
 | | deviations explained | two, and one by the totally introverted robot | the same |
-| ICRA 2024, representation | participants, age | 84, mean 22.75, SD 4.23 | the same |
-| | share of female and of male participants | 60.71 % and 38.10 % | 38.10 % and 60.71 % |
-| | group 1 (visual), mean and SD | 4.24 and 0.99 | 4.24 and 1.00 |
-| | group 2 (visual and textual), mean and SD | 4.62 and 0.58 | the same |
-| | t-test | t = -5.6, p = 3.28e-08 | t = -5.60, p = 3.29e-08 |
-| ICRA 2024, extroversion | participants, age, share of male participants | 20, mean 27.45, SD 5.47, 60 % | the same |
-| | group 1 (introverted), mean and SD | 3.47 and 1.21 | the same |
-| | group 2 (extroverted), mean and SD | 3.77 and 0.77 | 3.77 and 0.87 |
 
-Five reported values differ from the files. Three differ in the last digit: the textual runtime (0.333 ms), the SD of group 1 (0.9989) and the p-value (3.286e-08). The SD of the extroverted group differs in one digit. The shares of female and male participants are exchanged.
+The textual runtime differs in the last digit (0.333 ms).
 
 The folders `laptop2` and `labpc` are further runs of the same experiment, with mean visual runtimes of 272.20 ms and 467.82 ms. The publication reports `laptop`.
-
-For TAHRI 2024 no reported number can be recomputed. That publication reports 52 participants per group and nine statements. `study1/try1` has nine statements, and 31, 36 and 31 participants. Whether it is an earlier state of that data is not recorded in the files.
 
 **The scripted run.** The experiments of ICSR 2023 ran in a simulator, with a navigation stack for ROS 1. `neh_replay` repeats them without both. The same as in the original run: the ontology and the map geometry, the start pose and the goal, which objects move and where to, the 8 s the robot waits at a failure, and the formulas of section 5. Different:
 
@@ -320,7 +309,7 @@ The scripted run therefore repeats the procedure and not the numbers. Recorded o
 
 **The planning files.** The publication computed the plans with the planner POPF in ROSPlan, for ROS 1. No temporal planner was run for this repository, so the plans are kept as recorded. `dot -Tpdf <plan>.dot` draws one.
 
-**The study files.** Seven columns were removed from every file: nationality, country of residence, the two columns on education, the two on profession, and the job title. They describe a participant in free text, the groups are small, and the repository is public. Age, sex and all answers are kept, since the reported numbers need them.
+**The user studies.** The answers of the participants of ICRA 2024 and TAHRI 2024 are personal data and are not in this repository. The analysis of the ICRA 2024 studies is in [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024).
 
 ## 14. Where the code comes from
 

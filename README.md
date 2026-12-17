@@ -89,10 +89,10 @@ With ROS, a command is `ros2 run <package> <command>`. Without ROS it is `python
 |---|---|---|---|
 | Halilovic and Lindner (2023), "Visuo-Textual Explanations of a Robot's Navigational Choices", HRI 2023 Companion | `nav_explain_semantic/data/scenarios/cabinet_room/`: ontology, map geometry, map, simulation world | none | `nes_explain` runs the method on this scenario |
 | Halilovic and Krivic (2023), "The Influence of a Robot's Personality on Real-Time Explanations of Its Navigation", ICSR 2023 | `nav_explain_hixron/data/icsr2023/scenario/`: the library | `results/`: one file per extroversion level, from three machines | `neh_results`, and `neh_replay --sweep` repeats the experiment as a scripted run |
-| Halilovic and Krivic (2024), "Planning of Explanations for Robot Navigation", ICRA 2024 | `nav_explain_hixron/data/icra2024/scenario/`: the office. `planning/`: the planning domain, four problems, four recorded plans | `statistics/`: the answers of two user studies | `neh_results` |
-| Halilovic, Chandrayan and Krivic (2024), "Exploring the Impact of Explanation Representation on User Satisfaction in Robot Navigation", TAHRI 2024 | the office of ICRA 2024. Its files were identical and are kept once. | none that match the publication, see `TUTORIAL.md` | `neh_replay --scenario office` runs the scenario |
+| Halilovic and Krivic (2024), "Planning of Explanations for Robot Navigation", ICRA 2024 | `nav_explain_hixron/data/icra2024/scenario/`: the office. `planning/`: the planning domain, four problems, four recorded plans | none. The answers of the user studies are personal data and are not published. | the analysis is in [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024) |
+| Halilovic, Chandrayan and Krivic (2024), "Exploring the Impact of Explanation Representation on User Satisfaction in Robot Navigation", TAHRI 2024 | the office of ICRA 2024. Its files were identical and are kept once. | none | `neh_replay --scenario office` runs the scenario |
 
-`neh_results` gives the reported runtimes of ICSR 2023 (348.90 ms and 349.24 ms) and the reported means and the t-test of ICRA 2024 (4.24, 4.62, t = -5.60). Five reported values differ from the files: three in the last digit, one in another digit, and the shares of female and male participants are exchanged. `TUTORIAL.md`, section 13, lists every value side by side.
+`neh_results` gives the reported runtimes of ICSR 2023 (348.90 ms and 349.24 ms). `TUTORIAL.md`, section 13, lists every value side by side.
 
 The scripted run stands in for the simulation of the original work. It repeats the procedure of the experiment and shows each effect in the same direction. It does not give the recorded numbers, which depend on the simulator and on the machine.
 
@@ -155,7 +155,7 @@ requirements.txt         the Python packages, for an environment without ROS
 - The command-line tools write to the folder given with `--out`, by default `outputs/`, which git ignores.
 - The repository holds only code that a command-line tool, a node or a launch file uses.
 - The data of the publications is kept as it was recorded, also where no tool reads it: simulation worlds, maps and planning files. Recorded results are never edited. A number reported from them is recomputed by `neh_results`, and a test compares it with the publication.
-- The study files hold no nationality, country, education, profession or job title of a participant, since the repository is public.
+- The answers of study participants are not in the repository, since they are personal data.
 
 ## Status
 
@@ -167,7 +167,7 @@ Checked on 2026-11-24 with ROS 2 Lyrical on Ubuntu 26.04 (Python 3.14, NumPy 2.3
 
 Checked on 2026-11-24 without ROS, on Ubuntu 24.04 (Python 3.12, NumPy 2.4, SciPy 1.17, scikit-learn 1.9, scikit-image 0.26, Matplotlib 3.10), with `nav_explain_hixron`:
 
-- `python3 -m pytest` passes with 92 tests.
+- `python3 -m pytest` passes with 92 tests. Four of them used the answers of the user studies and have been removed since, which leaves 88.
 - `neb_demo`, `neh_replay` on both scenarios and as a sweep, and `neh_results` run and write their files.
 
 Not checked:
