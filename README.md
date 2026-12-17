@@ -80,7 +80,7 @@ With ROS, a command is `ros2 run <package> <command>`. Without ROS it is `python
 | `neh_replay --sweep` | the same | the run at the eleven extroversion levels, with the three evaluation figures | 4 s * |
 | `neh_results` | `nav_explain_hixron`, `nav_explain_hixron.apps.results` | the reported numbers, recomputed from the recorded files | 3 s * |
 | `nep_detect --image <file>` | `nav_explain_perception`, `nav_explain_perception.apps.detect_image` | YOLO detections in one image, needs PyTorch | not measured |
-| `colcon test` | workspace | the tests of all packages | not measured again |
+| `colcon test` | workspace | the tests of all packages | 12 s |
 | `python3 -m pytest` | checkout | the same tests without a build | 19 s * |
 
 ## Publications, their data and their results
@@ -95,6 +95,15 @@ With ROS, a command is `ros2 run <package> <command>`. Without ROS it is `python
 `neh_results` gives the reported runtimes of ICSR 2023 (348.90 ms and 349.24 ms). `TUTORIAL.md`, section 13, lists every value side by side.
 
 The scripted run stands in for the simulation of the original work. It repeats the procedure of the experiment and shows each effect in the same direction. It does not give the recorded numbers, which depend on the simulator and on the machine.
+
+A publication also has a repository of its own. Two of them hold the simulation that this repository leaves out:
+
+| Publication | Repository | What it adds |
+|---|---|---|
+| Halilovic and Lindner (2022), "Explaining Local Path Plans Using LIME", RAAD 2022 | [lime-path-explainer-raad2022](https://github.com/ah96/lime-path-explainer-raad2022) | the LIME method as one package, for ROS 2 Humble |
+| Halilovic and Lindner (2023), HRI 2023 Companion | [visuo-textual-explanations-hri2023](https://github.com/ah96/visuo-textual-explanations-hri2023) | the visuo-textual method as one package, for ROS 2 Humble |
+| Halilovic and Krivic (2023), ICSR 2023 | [personality-explanations-icsr2023](https://github.com/ah96/personality-explanations-icsr2023) | the library as a simulation with a TIAGo robot, Nav2 and the current Gazebo, and the runs of the experiment in it |
+| Halilovic and Krivic (2024), ICRA 2024 | [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024) | the office as a simulation of the same kind, planning with POPF on ROS 2, and the analysis of the user studies |
 
 ## Adding a simulation
 
@@ -159,26 +168,30 @@ requirements.txt         the Python packages, for an environment without ROS
 
 ## Status
 
-Checked on 2026-11-24 with ROS 2 Lyrical on Ubuntu 26.04 (Python 3.14, NumPy 2.3, SciPy 1.16, scikit-learn 1.7, scikit-image 0.26, Matplotlib 3.10), before `nav_explain_hixron` was added:
+Checked on 2026-12-18 with ROS 2 Lyrical on Ubuntu 26.04 (Python 3.14, NumPy 2.3, SciPy 1.16, scikit-learn 1.10, scikit-image 0.26, Matplotlib 3.10):
 
-- `colcon build` finishes without warnings, and `colcon test` passes with 57 tests.
-- The tests and all command-line tools except `nep_detect` run with and without a ROS environment.
-- The three nodes start and stop cleanly. Fed with a built-in scenario as test data, the costmap node publishes its three topics for each of the four methods, also with the plan in another frame than the costmap and with a costmap without obstacles. The semantic node publishes its three topics. Both launch files pass their arguments to the node.
+- `colcon build` of the six packages finishes without warnings, and `colcon test` passes with 88 tests. From a checkout, `python3 -m pytest` passes with the same 88.
+- All command-line tools except `nep_detect` run with `ros2 run` and write their files.
+- The costmap node, the semantic node and the HiXRoN node start, alone and through their launch files, and stop cleanly. The HiXRoN node takes the extroversion from its launch file and offers its topics.
 
-Checked on 2026-11-24 without ROS, on Ubuntu 24.04 (Python 3.12, NumPy 2.4, SciPy 1.17, scikit-learn 1.9, scikit-image 0.26, Matplotlib 3.10), with `nav_explain_hixron`:
+Checked on 2026-11-24 with ROS 2 Lyrical on Ubuntu 26.04, before `nav_explain_hixron` was added:
 
-- `python3 -m pytest` passes with 92 tests. Four of them used the answers of the user studies and have been removed since, which leaves 88.
-- `neb_demo`, `neh_replay` on both scenarios and as a sweep, and `neh_results` run and write their files.
+- Fed with a built-in scenario as test data, the costmap node publishes its three topics for each of the four methods, also with the plan in another frame than the costmap and with a costmap without obstacles. The semantic node publishes its three topics. Both launch files pass their arguments to the node.
+- The perception node starts and stops cleanly.
+
+Checked on 2026-11-24 without ROS, on Ubuntu 24.04 (Python 3.12, NumPy 2.4, SciPy 1.17, scikit-learn 1.9, scikit-image 0.26, Matplotlib 3.10):
+
+- The tests pass, and `neb_demo`, `neh_replay` on both scenarios and as a sweep, and `neh_results` run and write their files.
 
 Not checked:
 
-- **`nav_explain_hixron` has not been built or run with ROS 2.** `colcon build`, `colcon test`, its node and its launch file are still to be checked.
-- **No simulation and no navigation stack was run with this branch.** The section "Adding a simulation" follows from the interfaces of the nodes and from the defaults of Nav2 as packaged for ROS 2 Lyrical.
-- `rosdep install` and the `pip` route. The Python packages of the check were the Ubuntu packages that `rosdep` names.
+- **The HiXRoN node was started, but not fed with data.** A plan, an odometry and a moved object were not sent to it.
+- **No simulation and no navigation stack was run with this branch.** The section "Adding a simulation" follows from the interfaces of the nodes and from the defaults of Nav2 as packaged for ROS 2 Lyrical. The repositories of ICSR 2023 and ICRA 2024 run their method in a simulation with Nav2.
+- `rosdep install` and `pip install -r requirements-dev.txt`. In the check of 2026-12-18, scikit-learn and scikit-image were installed with `pip`, and the other Python packages were the Ubuntu packages that `rosdep` names.
 - The RViz configurations on a display.
 - The YOLO detector. PyTorch was not installed, so only the code around the model is tested.
-- The simulation worlds of the publications. They are for Gazebo Classic, which ROS 2 Lyrical does not offer.
-- The planning files. The recorded plans were not computed again, since that needs a temporal planner. A test checks that every action of a recorded plan is an action of the domain.
+- The simulation worlds of the publications. They are for Gazebo Classic, which ROS 2 Lyrical does not offer. The worlds for the current Gazebo are in the repositories of ICSR 2023 and ICRA 2024.
+- The planning files. The recorded plans were not computed again, since that needs a temporal planner. A test checks that every action of a recorded plan is an action of the domain. Planning with POPF on ROS 2 is in the repository of ICRA 2024.
 
 Not done:
 

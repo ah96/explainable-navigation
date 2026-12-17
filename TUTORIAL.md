@@ -307,7 +307,9 @@ The folders `laptop2` and `labpc` are further runs of the same experiment, with 
 
 The scripted run therefore repeats the procedure and not the numbers. Recorded on `laptop`, the number of visual explanations rises from 3 at extroversion 0 to 177 at extroversion 1, and the mean number of objects falls from 9.33 to 2.27. In the scripted run they go from 4 to 143 and from 14.25 to 2.59. The scripted robot explains both deviations at every level, also at extroversion 0.
 
-**The planning files.** The publication computed the plans with the planner POPF in ROSPlan, for ROS 1. No temporal planner was run for this repository, so the plans are kept as recorded. `dot -Tpdf <plan>.dot` draws one.
+**The simulation.** The library and the office as simulations with a TIAGo robot, Nav2 and the current Gazebo are in [personality-explanations-icsr2023](https://github.com/ah96/personality-explanations-icsr2023) and [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024).
+
+**The planning files.** The publication computed the plans with the planner POPF in ROSPlan, for ROS 1. No temporal planner was run for this repository, so the plans are kept as recorded. `dot -Tpdf <plan>.dot` draws one. Planning with POPF on ROS 2 is in [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024).
 
 **The user studies.** The answers of the participants of ICRA 2024 and TAHRI 2024 are personal data and are not in this repository. The analysis of the ICRA 2024 studies is in [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024).
 
@@ -341,10 +343,9 @@ Parts of the port that no method uses are not on this branch: the other trajecto
 ## 15. Open work
 
 - A planner backend that queries the controller of a running navigation stack (section 12).
-- The nodes have been run with test data only. A run with a simulation is the next check.
+- The costmap node and the semantic node have been run with test data only, and the HiXRoN node has only been started. A run with a simulation is the next check.
 - In `doorway_blocked` the gap is closed and no path through it exists. The elastic band does not find the way around the walls. Its points scatter around the obstacle, which is visible in the figures. The deviation is large, as it should be, but the local plan shown is not a path a robot would drive.
 - The nodes publish strings, images and point clouds, and no typed explanation message. The HiXRoN node also receives a moved object as a string.
-- `nav_explain_hixron` has not been built or run with ROS 2 yet.
 - The HiXRoN node has no input for a planning failure. Only the scripted run of `office` shows one.
 - The recorded plans of ICRA 2024 have not been computed again with a temporal planner.
 - The semantic node explains a built-in scenario. Building the semantic map from the detections of the perception node is not implemented.
