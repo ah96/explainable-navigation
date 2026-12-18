@@ -96,14 +96,16 @@ With ROS, a command is `ros2 run <package> <command>`. Without ROS it is `python
 
 The scripted run stands in for the simulation of the original work. It repeats the procedure of the experiment and shows each effect in the same direction. It does not give the recorded numbers, which depend on the simulator and on the machine.
 
-A publication also has a repository of its own. Two of them hold the simulation that this repository leaves out:
+Each publication also has a repository of its own. The last four hold a simulation, which this repository leaves out:
 
 | Publication | Repository | What it adds |
 |---|---|---|
 | Halilovic and Lindner (2022), "Explaining Local Path Plans Using LIME", RAAD 2022 | [lime-path-explainer-raad2022](https://github.com/ah96/lime-path-explainer-raad2022) | the LIME method as one package, for ROS 2 Humble |
 | Halilovic and Lindner (2023), HRI 2023 Companion | [visuo-textual-explanations-hri2023](https://github.com/ah96/visuo-textual-explanations-hri2023) | the visuo-textual method as one package, for ROS 2 Humble |
-| Halilovic and Krivic (2023), ICSR 2023 | [personality-explanations-icsr2023](https://github.com/ah96/personality-explanations-icsr2023) | the library as a simulation with a TIAGo robot, Nav2 and the current Gazebo, and the runs of the experiment in it |
+| Halilovic and Krivic (2024), "Towards a Holistic Framework for Explainable Robot Navigation", HFR 2023 | [hixron-hfr2023](https://github.com/ah96/hixron-hfr2023) | the HiXRoN framework with its four levels (what to explain, when, how, and for how long), in an office as a simulation with a TIAGo robot, Nav2 and the current Gazebo |
+| Halilovic and Krivic (2023), ICSR 2023 | [personality-explanations-icsr2023](https://github.com/ah96/personality-explanations-icsr2023) | the library as a simulation of the same kind, and the runs of the experiment in it |
 | Halilovic and Krivic (2024), ICRA 2024 | [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024) | the office as a simulation of the same kind, planning with POPF on ROS 2, and the analysis of the user studies |
+| Halilovic, Chandrayan and Krivic (2024), TAHRI 2024 | [explanation-representation-tahri2024](https://github.com/ah96/explanation-representation-tahri2024) | the library and the office of the two studies as simulations of the same kind, with the six visualization schemes of the pilot study, and the published results of the studies |
 
 ## Adding a simulation
 
@@ -186,11 +188,11 @@ Checked on 2026-11-24 without ROS, on Ubuntu 24.04 (Python 3.12, NumPy 2.4, SciP
 Not checked:
 
 - **The HiXRoN node was started, but not fed with data.** A plan, an odometry and a moved object were not sent to it.
-- **No simulation and no navigation stack was run with this branch.** The section "Adding a simulation" follows from the interfaces of the nodes and from the defaults of Nav2 as packaged for ROS 2 Lyrical. The repositories of ICSR 2023 and ICRA 2024 run their method in a simulation with Nav2.
+- **No simulation and no navigation stack was run with this branch.** The section "Adding a simulation" follows from the interfaces of the nodes and from the defaults of Nav2 as packaged for ROS 2 Lyrical. The repositories of HFR 2023, ICSR 2023, ICRA 2024 and TAHRI 2024 run their method in a simulation with Nav2.
 - `rosdep install` and `pip install -r requirements-dev.txt`. In the check of 2026-12-18, scikit-learn and scikit-image were installed with `pip`, and the other Python packages were the Ubuntu packages that `rosdep` names.
 - The RViz configurations on a display.
 - The YOLO detector. PyTorch was not installed, so only the code around the model is tested.
-- The simulation worlds of the publications. They are for Gazebo Classic, which ROS 2 Lyrical does not offer. The worlds for the current Gazebo are in the repositories of ICSR 2023 and ICRA 2024.
+- The simulation worlds of the publications. They are for Gazebo Classic, which ROS 2 Lyrical does not offer. The worlds for the current Gazebo are in the repositories of ICSR 2023, ICRA 2024 and TAHRI 2024.
 - The planning files. The recorded plans were not computed again, since that needs a temporal planner. A test checks that every action of a recorded plan is an action of the domain. Planning with POPF on ROS 2 is in the repository of ICRA 2024.
 
 Not done:

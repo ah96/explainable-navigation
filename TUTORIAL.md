@@ -307,11 +307,11 @@ The folders `laptop2` and `labpc` are further runs of the same experiment, with 
 
 The scripted run therefore repeats the procedure and not the numbers. Recorded on `laptop`, the number of visual explanations rises from 3 at extroversion 0 to 177 at extroversion 1, and the mean number of objects falls from 9.33 to 2.27. In the scripted run they go from 4 to 143 and from 14.25 to 2.59. The scripted robot explains both deviations at every level, also at extroversion 0.
 
-**The simulation.** The library and the office as simulations with a TIAGo robot, Nav2 and the current Gazebo are in [personality-explanations-icsr2023](https://github.com/ah96/personality-explanations-icsr2023) and [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024).
+**The simulation.** The library and the office as simulations with a TIAGo robot, Nav2 and the current Gazebo are in [personality-explanations-icsr2023](https://github.com/ah96/personality-explanations-icsr2023) and [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024). [explanation-representation-tahri2024](https://github.com/ah96/explanation-representation-tahri2024) holds both. The HiXRoN framework of HFR 2023 with all its levels, in an office of its own, is in [hixron-hfr2023](https://github.com/ah96/hixron-hfr2023).
 
 **The planning files.** The publication computed the plans with the planner POPF in ROSPlan, for ROS 1. No temporal planner was run for this repository, so the plans are kept as recorded. `dot -Tpdf <plan>.dot` draws one. Planning with POPF on ROS 2 is in [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024).
 
-**The user studies.** The answers of the participants of ICRA 2024 and TAHRI 2024 are personal data and are not in this repository. The analysis of the ICRA 2024 studies is in [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024).
+**The user studies.** The answers of the participants of ICRA 2024 and TAHRI 2024 are personal data and are not in this repository. The analysis of the ICRA 2024 studies is in [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024). The published results of the TAHRI 2024 studies are in [explanation-representation-tahri2024](https://github.com/ah96/explanation-representation-tahri2024).
 
 ## 14. Where the code comes from
 
