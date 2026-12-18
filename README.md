@@ -1,4 +1,4 @@
-# explainable_navigation
+# explainable-navigation
 
 Methods that explain why a mobile robot leaves its planned path. The robot's local planner is treated as a black box: it receives the local costmap and the global plan, and it returns a local plan. Each method perturbs the scene (it removes obstacles, moves or opens objects), asks the planner again, and reports which part of the scene causes the deviation of the local plan from the global plan. The result is a coloured map and a sentence. A sixth method explains while the robot drives: what is around it, and why its global plan has changed. The repository is a ROS 2 workspace of six packages around one library that needs no ROS. It also holds the data and the recorded results of four publications, with the tools that recompute them.
 
@@ -44,7 +44,7 @@ In a ROS 2 workspace:
 
 ```bash
 mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
-git clone -b lyrical https://github.com/ah96/explainable_navigation.git
+git clone -b lyrical https://github.com/ah96/explainable-navigation.git
 cd ~/ros2_ws
 source /opt/ros/lyrical/setup.bash
 rosdep install --from-paths src --ignore-src -y

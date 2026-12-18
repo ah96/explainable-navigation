@@ -1,4 +1,4 @@
-# explainable_navigation: tutorial
+# explainable-navigation: tutorial
 
 For a reader who is new to the topic. Each section on code names its file.
 
